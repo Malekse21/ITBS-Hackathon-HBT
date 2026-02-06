@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+
+@theme {
+  --color-light-beige: #FAF9F6;
+  --color-alert-red: #e12320;
+  --font-space: "Space Grotesk", sans-serif;
+  
+  --shadow-neo: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-hover: 10px 10px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-neo-red: 4px 4px 0px 0px #e12320;
+}
+
+@layer base {
+  body {
+    @apply font-space bg-white text-black overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply uppercase font-bold leading-none tracking-tighter;
+  }
+}
+
+@layer components {
+  .neo-card {
+    @apply bg-light-beige border-[3px] border-black p-8 shadow-neo transition-all hover:-translate-x-1 hover:-translate-y-1 hover:shadow-neo-hover;
+  }
+  
+  .neo-btn {
+    @apply bg-black text-white border-[3px] border-black py-3 px-8 font-black uppercase text-sm tracking-widest shadow-neo-red transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+
+  .neo-btn-secondary {
+    @apply bg-white text-black border-[3px] border-black py-3 px-8 font-black uppercase text-sm tracking-widest shadow-neo transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+}
+
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
+}
+
+.scan-line {
+  @apply absolute w-full h-[2px] opacity-20;
+  background: linear-gradient(to right, transparent, black, transparent);
+  animation: scan 4s linear infinite;
+}

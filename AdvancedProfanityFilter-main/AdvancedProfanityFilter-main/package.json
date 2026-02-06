@@ -1,0 +1,109 @@
+{
+  "name": "clickorcap",
+  "version": "4.3.6",
+  "description": "A browser extension to filter profanity from webpages.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FrostCo/AdvancedProfanityFilter.git"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "type": "module",
+  "keywords": [
+    "Profanity",
+    "Filter"
+  ],
+  "author": "FrostCo",
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/FrostCo/AdvancedProfanityFilter/issues"
+  },
+  "homepage": "https://github.com/FrostCo/AdvancedProfanityFilter#readme",
+  "scripts": {
+    "build:chrome:mv2": "node bin/cli/prebuild.js --target=chrome-mv2 && npm run build",
+    "build:chrome:mv3": "node bin/cli/prebuild.js --target=chrome-mv3 && npm run build",
+    "build:chrome": "npm run build:chrome:mv3",
+    "build:edgeLegacy": "node bin/cli/prebuild.js --target=edgeLegacy-mv2 && npm run build",
+    "build:firefox:mv2": "node bin/cli/prebuild.js --target=firefox-mv2 && npm run build",
+    "build:firefox:mv3": "node bin/cli/prebuild.js --target=firefox-mv3 && npm run build",
+    "build:firefox": "npm run build:firefox:mv3",
+    "build:libs": "tsc -p ./src/script/lib/tsconfig.json",
+    "build:translations": "node bin/cli/build-translations.js",
+    "build": "webpack --config bin/webpack.dev.js",
+    "package:source": "node bin/cli/package-source.js",
+    "package": "node bin/cli/package-extension.js",
+    "release:bookmarklet": "node bin/cli/prebuild.js --environment=release --target=bookmarklet && webpack --config bin/webpack.bookmarklet.js",
+    "release:build": "node bin/cli/prebuild.js --environment=release && webpack --config bin/webpack.prod.js",
+    "release:chrome:mv2": "node bin/cli/prebuild.js --environment=release --target=chrome-mv2 && npm run release:build",
+    "release:chrome:mv3": "node bin/cli/prebuild.js --environment=release --target=chrome-mv3 && npm run release:build",
+    "release:chrome": "npm run release:chrome:mv3",
+    "release:edgeLegacy": "node bin/cli/prebuild.js --environment=release --target=edgeLegacy-mv2 && npm run release:build",
+    "release:firefox:mv2": "node bin/cli/prebuild.js --environment=release --target=firefox-mv2 && npm run release:build",
+    "release:firefox:mv3": "node bin/cli/prebuild.js --environment=release --target=firefox-mv3 && npm run release:build",
+    "release:firefox": "npm run release:firefox:mv3",
+    "release": "npm run release:build",
+    "lint": "eslint \"src/**/*.ts\" \"bin/**/*.js\" \"test/spec/**/*.ts\"",
+    "lint:fix": "eslint \"src/**/*.ts\" \"bin/**/*.js\" \"test/spec/**/*.ts\" --fix",
+    "lint:nibble": "npx eslint-nibble \"src/**/*.ts\" \"bin/**/*.js\" \"test/spec/**/*.ts\"",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "test": "mocha --paths",
+    "test:addon": "node bin/cli/prebuild.js --environment=test --target=firefox-mv3 && webpack --config bin/webpack.prod.js && npx addons-linter ./dist",
+    "test:coverage": "c8 --reporter=lcov --reporter=html --reporter=text --reports-dir=test/coverage --exclude='src/script/vendor/**' --exclude='test/**' npm run test",
+    "test:debug": "node --inspect-brk node_modules/mocha/bin/_mocha --paths --reporter tap",
+    "test:full": "npm run lint && npm run format && npm run type-check && npm run test:addon && npm run test:coverage",
+    "type-check": "tsc --noEmit",
+    "type-check:tests": "tsc --noEmit -p test/tsconfig.json",
+    "type-check:watch": "npm run type-check -- --watch",
+    "ci:release:firefox": "npm run release:bookmarklet && npm run release:firefox",
+    "ci:release": "npm run release:bookmarklet && npm run release:chrome:mv2 && npm run release:chrome:mv3 && npm run release:edgeLegacy && npm run release:firefox:mv2 && npm run release:firefox:mv3 && npm run package:source",
+    "ci": "npm run lint && npm run format && npm run type-check && npm run test:addon && npm run test:coverage",
+    "dev": "npm run build",
+    "dev:check": "npm run lint && npm run format && npm run type-check",
+    "update:deps": "npx npm-check-updates --concurrency 10 --timeout 600000 --upgrade",
+    "update:help": "node bin/cli/update-help.js && prettier --write ./src/static/option-page.html",
+    "watch": "node bin/cli/watch.js"
+  },
+  "dependencies": {
+    "i18next": "^25.2.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.326",
+    "@types/mocha": "^10.0.10",
+    "addons-linter": "^7.14.0",
+    "archiver": "^7.0.1",
+    "c8": "^10.1.3",
+    "chai": "^5.2.0",
+    "chokidar": "^4.0.3",
+    "copy-webpack-plugin": "^13.0.0",
+    "download": "^8.0.0",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.5",
+    "fs-extra": "^11.3.0",
+    "globby": "^14.1.0",
+    "marked": "^15.0.12",
+    "mocha": "^11.5.0",
+    "npm-check-updates": "^18.0.1",
+    "prettier": "^3.5.3",
+    "sinon": "^20.0.0",
+    "terser-webpack-plugin": "^5.3.14",
+    "ts-loader": "^9.5.2",
+    "tsconfig-paths": "^4.2.0",
+    "tsconfig-paths-webpack-plugin": "^4.2.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.33.1",
+    "webpack": "^5.99.9",
+    "webpack-cli": "^6.0.1",
+    "webpack-merge": "^6.0.1"
+  },
+  "mocha": {
+    "$schema": "https://json.schemastore.org/mocharc.json",
+    "reporter": "dot",
+    "require": "tsx",
+    "spec": [
+      "test/spec/**/*.spec.ts"
+    ]
+  }
+}
